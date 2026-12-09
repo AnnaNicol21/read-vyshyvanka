@@ -417,7 +417,7 @@ function publicBase(){const g={},m={};const gone=(id,u)=>META[id]&&META[id].gone
   return {v:1,at:Date.now(),gallery:g,meta:m}}
 $('rPub').onclick=async()=>{const b=publicBase(),txt=JSON.stringify(b),n=Object.keys(b.gallery).length;
   try{const blob=new Blob([txt],{type:'application/json'});let done=false;
-    try{const cl=window.claude;if(cl&&cl.use){const D=await cl.use('downloads');if(D&&D.save){await D.save({name:'base.json',data:blob});done=true}}}catch(e){}
+    try{const cl=window.claude;if(cl&&cl.use){const D=await cl.use('downloads');if(D&&D.save){await D.save({filename:'base.json',data:txt});done=true}}}catch(e){$('rPubMsg').textContent='# '+(e&&e.message||e);return}
     if(!done){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='base.json';document.body.append(a);a.click();a.remove()}
     $('rPubMsg').textContent='# base.json: '+n+' узорів — завантаж у GitHub (read-vyshyvanka)'}catch(e){$('rPubMsg').textContent='# не вийшло: '+e.message}};
 /* ================= archive ================= */
@@ -625,7 +625,7 @@ addEventListener('resize',()=>{if(CUR&&MQ&&!$('rsMan').classList.contains('hide'
 function show(id){['rHome','rPage'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
 /* the reader opens by itself on a phone and wherever it was open last; the link's #read may get lost in the Claude app */
 function route(soft){const h=location.hash.slice(1);const inR=h==='read'||h==='r-last'||h.startsWith('o-')||(known&&!canEdit);
-  const menu=!inR&&h!=='ws';$('rLaunch').classList.toggle('hide',!menu);$('rLIn').classList.toggle('hide',!known||!canEdit);
+  const menu=!inR&&h!=='ws';$('rLaunch').classList.toggle('hide',!menu);{const n=document.getElementById('owNav');if(n)n.classList.toggle('hide',inR||menu||!canEdit)}$('rLIn').classList.toggle('hide',!known||!canEdit);
   $('rd').classList.toggle('hide',!inR);if(!inR){if(stopHero){stopHero();stopHero=null}if(stopPage){stopPage();stopPage=null}return}
   if(h==='r-last'&&LASTDEC){if(stopHero){stopHero();stopHero=null}if(!soft||PG!==LASTDEC||$('rPage').classList.contains('hide')){show('rPage');showPage(LASTDEC);$('rd').scrollTo(0,0)}return}
   if(h.startsWith('o-')){const g=ARCH.find(x=>'o-'+x.id===h);if(g){if(stopHero){stopHero();stopHero=null}if(!soft||PG!==g||$('rPage').classList.contains('hide')){show('rPage');showPage(g);$('rd').scrollTo(0,0)}return}if(!GDOCS&&!ITEMS)return}
@@ -640,6 +640,11 @@ $('rpOpenWs').onclick=()=>{const it=ITEMS&&PG&&ITEMS.find(i=>i.id===PG.id);locat
 (()=>{const H=document.querySelector('.app>header')||document.querySelector('header');if(!H||document.getElementById('toReader'))return;const b=document.createElement('button');b.id='toReader';b.title='/read вишиванка — сканер і база узорів';b.textContent='/read';b.onclick=()=>{location.hash='read'};
   const m=document.createElement('button');m.id='toMenu';m.title='Меню: майстерня або /read';m.textContent='/menu';m.onclick=()=>{location.hash='menu'};
   const ref=H.querySelector('.sp');ref?ref.after(m,b):H.append(m,b)})();
+(()=>{if(document.getElementById('owNav'))return;const n=document.createElement('nav');n.id='owNav';n.className='hide';n.setAttribute('aria-label','Навігація');
+  n.style.cssText='position:fixed;left:14px;bottom:14px;z-index:45;display:flex;gap:6px;font:500 13px/1 "JetBrains Mono",ui-monospace,Menlo,monospace';
+  [['/menu','menu','Меню: майстерня або /read'],['/read','read','/read вишиванка — сканер і база узорів']].forEach(([t,h,ti])=>{const b=document.createElement('button');b.textContent=t;b.title=ti;
+    b.style.cssText='background:#0c0c0eee;color:#d9e1ff;border:1px solid #2a2d36;border-radius:8px;padding:10px 12px;min-height:40px;cursor:pointer;font:inherit';b.onclick=()=>{location.hash=h};n.append(b)});
+  document.body.append(n);route(true)})();
 (()=>{if(!document.querySelector('link[href*="JetBrains+Mono"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap';document.head.append(l)}})();
 if(window.__OWlast)window.__OWitems(...window.__OWlast);
 (async()=>{const cl=window.claude;if(!cl||!cl.use){known=true;canEdit=window.__TEST_OWNER!==false;$('rToWs').classList.toggle('hide',!canEdit);$('rMenu').classList.toggle('hide',!canEdit);setExpUI();if(window.__TEST_GDOCS){GDOCS=window.__TEST_GDOCS;}if(window.__TEST_META)META=window.__TEST_META;rebuild();return}
