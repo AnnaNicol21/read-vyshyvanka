@@ -436,14 +436,14 @@ const T={
  uk:{kick:'У кожен узор вишите слово',h1:'Наведи камеру на узор',scan:'Зчитати узор',pick:'або обрати фото',hint:'Поклади виріб рівно, щоб увесь узор був у кадрі, без відблисків.',
    letters:'Літери',lettersNote:'Кожна літера — знак абетки текстової вишивки. Торкнись її, щоб побачити в узорі.',sign:'Знак',signs:'Знаки',
    signNote1:'Знак не входить у слово, але доповнює його своїм змістом.',signNoteN:'Знаки не входять у слово, але доповнюють його своїм змістом.',
-   about:'Про узор',colours:'Кольори',more:'Детальніше ↗',another:'Зчитати інший',close:'Закрити',again:'Інше фото',manual:'Вказати кути вручну',cancel:'Скасувати',readGo:'Читати',done:'Готово',
+   about:'Про узор',colours:'Кольори',more:'Детальніше ↗',home:'← На головну',another:'Зчитати інший',close:'Закрити',again:'Інше фото',manual:'Вказати кути вручну',cancel:'Скасувати',readGo:'Читати',done:'Готово',
    failTips:'Цього узору немає в архіві. Переконайся, що весь узор у кадрі, фото чітке й без відблисків, і спробуй ще раз.',
    lOpen:'відкриваю фото',lFind:'шукаю узор',lFound:'узор знайдено',lRead:'прочитано',lNone:'узору немає в архіві',lFail:'не вдалося прочитати',lManual:'перетягни кружечки на крайні клітинки узору',lReading:'читаю',lCloser:'дивлюсь ближче',
    demoRead:'зчитую…',scanAria:'Відкрити камеру й зчитати узор',name:'Anna Nicole Kolisnyk'},
  en:{kick:'Every pattern hides an embroidered word',h1:'Point your camera at the pattern',scan:'Read the pattern',pick:'or choose a photo',hint:'Lay the piece flat so the whole pattern is in the frame, with no glare.',
    letters:'Letters',lettersNote:'Each letter is a sign of the Ukrainian embroidery alphabet. Tap one to see it in the pattern.',sign:'Sign',signs:'Signs',
    signNote1:'This sign is not part of the word, but adds its own meaning to it.',signNoteN:'These signs are not part of the word, but add their own meaning to it.',
-   about:'About the pattern',colours:'Colours',more:'Learn more ↗',another:'Read another',close:'Close',again:'Another photo',manual:'Mark the corners by hand',cancel:'Cancel',readGo:'Read',done:'Done',
+   about:'About the pattern',colours:'Colours',more:'Learn more ↗',home:'← Home',another:'Read another',close:'Close',again:'Another photo',manual:'Mark the corners by hand',cancel:'Cancel',readGo:'Read',done:'Done',
    failTips:'This pattern is not in the archive. Make sure the whole pattern is in the frame, the photo is sharp and without glare, and try again.',
    lOpen:'opening the photo',lFind:'looking for the pattern',lFound:'pattern found',lRead:'read',lNone:'this pattern is not in the archive',lFail:'could not read it',lManual:'drag the circles to the outer stitches of the pattern',lReading:'reading',lCloser:'looking closer',
    demoRead:'reading…',scanAria:'Open the camera and read the pattern',name:'Anna Nicole Kolisnyk'}};
@@ -535,6 +535,7 @@ function showPage(g,keep){const prevLit=keep?LIT:-1;PG=g;LIT=prevLit;const M=g.M
   markLit();requestAnimationFrame(fitTitle);
   /* actions */
   const acts=$('rpActs');acts.innerHTML='';if(/^https:\/\//.test(meta.link||'')){const a=document.createElement('a');a.className='r-btn r-pri';a.href=meta.link;a.target='_blank';a.rel='noopener';a.textContent=t('more');acts.append(a)}
+  const hm=document.createElement('a');hm.className='r-btn';hm.href='#read';hm.textContent=t('home');acts.append(hm);
   const sc=document.createElement('label');sc.className='r-btn r-file';sc.innerHTML='<span></span><input type="file" accept="image/*" capture="environment">';sc.querySelector('span').textContent=t('another');sc.querySelector('input').onchange=e=>{const f=e.target.files[0];e.target.value='';startScan(f)};acts.append(sc);
   const ph=$('rpPhoto');if(meta.photo&&/^[\w-]+$/.test(meta.photo)){ph.src='/_blob/'+meta.photo;ph.alt=words.join(' ');ph.classList.remove('hide')}else ph.classList.add('hide');
   $('rpEdit').classList.toggle('hide',!canEdit||!!g.decoded);$('rpOpenWs').classList.toggle('hide',!(ITEMS&&ITEMS.some(i=>i.id===g.id)));
